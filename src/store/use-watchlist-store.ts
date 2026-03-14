@@ -1,38 +1,43 @@
 import { create } from 'zustand';
-import { persist, createJSONStorage } from 'zustand/middleware';
-import { FlipItem } from '@/lib/mock-flips';
+import { FlipItem, ApiResponse } from '@shared/types';
+import { api } from '@/lib/api-client';
 interface WatchlistState {
   items: FlipItem[];
-  addItem: (item: FlipItem) => void;
-  removeItem: (id: string) => void;
-  toggleItem: (item: FlipItem) => void;
+  isLoading: boolean;
+  initialize: () => Promise<void>;
+  toggleItem: (item: FlipItem) => Promise<void>;
 }
-export const useWatchlistStore = create<WatchlistState>()(
-  persist(
-    (set, get) => ({
-      items: [],
-      addItem: (item) => {
-        const currentItems = get().items;
-        if (!currentItems.find((i) => i.id === item.id)) {
-          set({ items: [...currentItems, item] });
-        }
-      },
-      removeItem: (id) => {
-        set({ items: get().items.filter((i) => i.id !== id) });
-      },
-      toggleItem: (item) => {
-        const currentItems = get().items;
-        const exists = currentItems.find((i) => i.id === item.id);
-        if (exists) {
-          get().removeItem(item.id);
-        } else {
-          get().addItem(item);
-        }
-      },
-    }),
-    {
-      name: 'flipfinder-watchlist',
-      storage: createJSONStorage(() => localStorage),
+export const useWatchlistStore = create<WatchlistState>((set, get) => ({
+  items: [],
+  isLoading: false,
+  initialize: async () => {
+    set({ isLoading: true });
+    try {
+      const data = await api<FlipItem[]>('/api/watchlist');
+      set({ items: data, isLoading: false });
+    } catch (error) {
+      console.error('Failed to initialize watchlist:', error);
+      set({ isLoading: false });
     }
-  )
-);
+  },
+  toggleItem: async (item: FlipItem) => {
+    const currentItems = get().items;
+    const isCurrentlyWatched = !!currentItems.find(i => i.id === item.id);
+    // Optimistic Update
+    if (isCurrentlyWatched) {
+      set({ items: currentItems.filter(i => i.id !== item.id) });
+    } else {
+      set({ items: [...currentItems, item] });
+    }
+    try {
+      await api('/api/watchlist/toggle', {
+        method: 'POST',
+        body: JSON.stringify({ itemId: item.id })
+      });
+    } catch (error) {
+      console.error('Failed to toggle watchlist item:', error);
+      // Rollback on failure
+      set({ items: currentItems });
+    }
+  },
+}));

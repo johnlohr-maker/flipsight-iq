@@ -1,19 +1,25 @@
-import React from 'react';
-import { Bookmark, TrendingUp, ArrowLeft, BarChart3, DollarSign } from 'lucide-react';
+import React, { useEffect } from 'react';
+import { Bookmark, TrendingUp, ArrowLeft, BarChart3, DollarSign, Loader2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { Button } from '@/components/ui/button';
 import { FlipCard } from '@/components/FlipCard';
 import { useWatchlistStore } from '@/store/use-watchlist-store';
 import { motion } from 'framer-motion';
+import { Skeleton } from '@/components/ui/skeleton';
 export function WatchlistPage() {
   const items = useWatchlistStore((s) => s.items);
+  const isLoading = useWatchlistStore((s) => s.isLoading);
+  const initialize = useWatchlistStore((s) => s.initialize);
+  useEffect(() => {
+    initialize();
+  }, [initialize]);
   const totalPotentialProfit = items.reduce(
     (acc, item) => acc + (item.sellPrice - item.buyPrice - item.estimatedFees),
     0
   );
-  const avgRoi = items.length > 0 
-    ? items.reduce((acc, item) => acc + item.roi, 0) / items.length 
+  const avgRoi = items.length > 0
+    ? items.reduce((acc, item) => acc + item.roi, 0) / items.length
     : 0;
   return (
     <AppLayout container>
@@ -24,10 +30,12 @@ export function WatchlistPage() {
               <ArrowLeft className="mr-2 h-4 w-4" />
               Back to Dashboard
             </Link>
-            <h1 className="text-4xl font-black tracking-tight">Your <span className="text-emerald-500">Watchlist</span></h1>
+            <h1 className="text-4xl font-black tracking-tight">
+              Your <span className="text-emerald-500">FlipSight IQ</span> Watchlist
+            </h1>
             <p className="text-muted-foreground">Track potential winners and monitor market shifts.</p>
           </div>
-          {items.length > 0 && (
+          {!isLoading && items.length > 0 && (
             <div className="flex gap-4">
               <div className="bg-secondary/50 p-4 rounded-2xl border border-border/50 min-w-[140px]">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted-foreground mb-1">
@@ -50,7 +58,17 @@ export function WatchlistPage() {
             </div>
           )}
         </div>
-        {items.length > 0 ? (
+        {isLoading ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {[...Array(4)].map((_, i) => (
+              <div key={i} className="space-y-4">
+                <Skeleton className="aspect-video w-full rounded-xl" />
+                <Skeleton className="h-4 w-3/4" />
+                <Skeleton className="h-4 w-1/2" />
+              </div>
+            ))}
+          </div>
+        ) : items.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {items.map((item, idx) => (
               <motion.div
@@ -74,7 +92,7 @@ export function WatchlistPage() {
                 You haven't saved any flips yet. Start exploring the dashboard to find profitable opportunities.
               </p>
             </div>
-            <Button asChild size="lg" className="rounded-xl px-8">
+            <Button asChild size="lg" className="rounded-xl px-8 bg-emerald-600 hover:bg-emerald-700">
               <Link to="/dashboard">Discover Flips</Link>
             </Button>
           </div>

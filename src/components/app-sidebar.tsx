@@ -16,7 +16,8 @@ import { useWatchlistStore } from "@/store/use-watchlist-store";
 import { Badge } from "@/components/ui/badge";
 export function AppSidebar(): JSX.Element {
   const location = useLocation();
-  const watchlistCount = useWatchlistStore((s) => s.items.length);
+  const items = useWatchlistStore((s) => s.items);
+  const watchlistCount = items.length;
   const navigation = [
     { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
     { name: "Watchlist", href: "/watchlist", icon: Bookmark, badge: watchlistCount > 0 ? watchlistCount : undefined },
@@ -26,10 +27,12 @@ export function AppSidebar(): JSX.Element {
     <Sidebar className="border-r border-border/50">
       <SidebarHeader className="h-16 flex items-center px-4 border-b border-border/50">
         <Link to="/" className="flex items-center gap-3">
-          <div className="h-8 w-8 rounded-lg bg-emerald-500 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+          <div className="h-9 w-9 rounded-xl bg-emerald-500 flex items-center justify-center shadow-lg shadow-emerald-500/20">
             <TrendingUp className="h-5 w-5 text-white" />
           </div>
-          <span className="text-lg font-bold tracking-tight text-foreground">FlipFinder <span className="text-emerald-500">Pro</span></span>
+          <span className="text-xl font-bold tracking-tight text-foreground">
+            FlipSight <span className="text-emerald-500">IQ</span>
+          </span>
         </Link>
       </SidebarHeader>
       <SidebarContent>
@@ -48,7 +51,7 @@ export function AppSidebar(): JSX.Element {
                     <item.icon className="h-4 w-4" />
                     <span className="font-medium flex-1">{item.name}</span>
                     {item.badge !== undefined && (
-                      <Badge variant="secondary" className="ml-auto h-5 px-1.5 text-[10px] font-bold">
+                      <Badge variant="secondary" className="ml-auto h-5 px-1.5 text-[10px] font-bold bg-emerald-500/10 text-emerald-600 border-emerald-500/20">
                         {item.badge}
                       </Badge>
                     )}

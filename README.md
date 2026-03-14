@@ -1,6 +1,6 @@
 # FlipFinder Pro
 
-[![[cloudflarebutton]]](https://deploy.workers.cloudflare.com)
+[![[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/johnlohr-maker/flipsight-iq)]](https://deploy.workers.cloudflare.com)
 
 A production-ready full-stack application built on Cloudflare Workers, featuring a React frontend with shadcn/ui, Tanstack Query, Tailwind CSS, and a Hono-powered backend with Durable Objects for scalable entity storage (users, chats, messages).
 
@@ -130,7 +130,7 @@ Frontend uses `src/lib/api-client.ts` wrapper with Tanstack Query.
 
 4. **Custom Domain**: Use Cloudflare Pages or Workers routing.
 
-[![[cloudflarebutton]]](https://deploy.workers.cloudflare.com)
+[![[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/johnlohr-maker/flipsight-iq)]](https://deploy.workers.cloudflare.com)
 
 Production URL: `https://flipfinder-pro-je1x0ikpgl2p_gyhgl8wo.<your-subdomain>.workers.dev`.
 

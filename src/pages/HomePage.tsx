@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { TrendingUp, ArrowRight, ShieldCheck, Zap, BarChart3 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/ThemeToggle';
+import { Footer } from '@/components/layout/Footer';
 import { motion } from 'framer-motion';
 export function HomePage() {
   const navigate = useNavigate();
@@ -10,13 +11,13 @@ export function HomePage() {
     document.title = "FlipSight IQ - Professional Arbitrage Tool";
   }, []);
   return (
-    <div className="relative min-h-screen bg-background text-foreground overflow-hidden">
+    <div className="relative min-h-screen bg-background text-foreground overflow-hidden flex flex-col">
       <ThemeToggle />
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
         <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-emerald-500/10 blur-[120px] rounded-full" />
         <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-indigo-500/10 blur-[120px] rounded-full" />
       </div>
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="py-20 md:py-32 lg:py-40 flex flex-col items-center text-center space-y-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -55,7 +56,7 @@ export function HomePage() {
               Launch Dashboard
               <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
             </Button>
-            <Button size="lg" variant="outline" className="h-14 px-10 text-lg">
+            <Button size="lg" variant="outline" className="h-14 px-10 text-lg" onClick={() => navigate('/about')}>
               View Features
             </Button>
           </motion.div>
@@ -81,11 +82,7 @@ export function HomePage() {
           </motion.div>
         </div>
       </div>
-      <footer className="py-12 border-t border-border/50">
-        <div className="max-w-7xl mx-auto px-4 text-center text-muted-foreground text-sm">
-          &copy; 2024 FlipSight IQ. All rights reserved.
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

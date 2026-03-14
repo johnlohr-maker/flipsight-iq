@@ -15,6 +15,9 @@ import '@/index.css'
 import { HomePage } from '@/pages/HomePage'
 import { DashboardPage } from '@/pages/DashboardPage'
 import { WatchlistPage } from '@/pages/WatchlistPage'
+import { AboutPage } from '@/pages/AboutPage'
+import { PrivacyPage } from '@/pages/PrivacyPage'
+import { TermsPage } from '@/pages/TermsPage'
 const queryClient = new QueryClient();
 const router = createBrowserRouter([
   {
@@ -30,6 +33,21 @@ const router = createBrowserRouter([
   {
     path: "/watchlist",
     element: <WatchlistPage />,
+    errorElement: <RouteErrorBoundary />,
+  },
+  {
+    path: "/about",
+    element: <AboutPage />,
+    errorElement: <RouteErrorBoundary />,
+  },
+  {
+    path: "/privacy",
+    element: <PrivacyPage />,
+    errorElement: <RouteErrorBoundary />,
+  },
+  {
+    path: "/terms",
+    element: <TermsPage />,
     errorElement: <RouteErrorBoundary />,
   },
 ]);

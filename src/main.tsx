@@ -18,6 +18,8 @@ import { WatchlistPage } from '@/pages/WatchlistPage'
 import { AboutPage } from '@/pages/AboutPage'
 import { PrivacyPage } from '@/pages/PrivacyPage'
 import { TermsPage } from '@/pages/TermsPage'
+import { HotFlipsPage } from '@/pages/HotFlipsPage'
+import { SettingsPage } from '@/pages/SettingsPage'
 const queryClient = new QueryClient();
 const router = createBrowserRouter([
   {
@@ -31,8 +33,18 @@ const router = createBrowserRouter([
     errorElement: <RouteErrorBoundary />,
   },
   {
+    path: "/hot-flips",
+    element: <HotFlipsPage />,
+    errorElement: <RouteErrorBoundary />,
+  },
+  {
     path: "/watchlist",
     element: <WatchlistPage />,
+    errorElement: <RouteErrorBoundary />,
+  },
+  {
+    path: "/settings",
+    element: <SettingsPage />,
     errorElement: <RouteErrorBoundary />,
   },
   {

@@ -1,5 +1,5 @@
 import React from "react";
-import { LayoutDashboard, Bookmark, Settings, HelpCircle, TrendingUp } from "lucide-react";
+import { LayoutDashboard, Bookmark, Settings, HelpCircle, TrendingUp, Zap } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import {
   Sidebar,
@@ -20,8 +20,9 @@ export function AppSidebar(): JSX.Element {
   const watchlistCount = items.length;
   const navigation = [
     { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
+    { name: "Hot Flips", href: "/hot-flips", icon: Zap, badge: "NEW" },
     { name: "Watchlist", href: "/watchlist", icon: Bookmark, badge: watchlistCount > 0 ? watchlistCount : undefined },
-    { name: "Hot Flips", href: "/dashboard", icon: TrendingUp },
+    { name: "Trends", href: "/dashboard", icon: TrendingUp },
   ];
   return (
     <Sidebar className="border-r border-border/50">
@@ -51,7 +52,15 @@ export function AppSidebar(): JSX.Element {
                     <item.icon className="h-4 w-4" />
                     <span className="font-medium flex-1">{item.name}</span>
                     {item.badge !== undefined && (
-                      <Badge variant="secondary" className="ml-auto h-5 px-1.5 text-[10px] font-bold bg-emerald-500/10 text-emerald-600 border-emerald-500/20">
+                      <Badge 
+                        variant="secondary" 
+                        className={cn(
+                          "ml-auto h-5 px-1.5 text-[10px] font-bold",
+                          item.badge === "NEW" 
+                            ? "bg-indigo-500 text-white border-none" 
+                            : "bg-emerald-500/10 text-emerald-600 border-emerald-500/20"
+                        )}
+                      >
                         {item.badge}
                       </Badge>
                     )}
@@ -65,9 +74,11 @@ export function AppSidebar(): JSX.Element {
       <SidebarFooter className="border-t border-border/50 p-4">
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton tooltip="Settings">
-              <Settings className="h-4 w-4" />
-              <span>Settings</span>
+            <SidebarMenuButton asChild tooltip="Settings" isActive={location.pathname === "/settings"}>
+              <Link to="/settings">
+                <Settings className="h-4 w-4" />
+                <span>Settings</span>
+              </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
@@ -80,4 +91,7 @@ export function AppSidebar(): JSX.Element {
       </SidebarFooter>
     </Sidebar>
   );
+}
+function cn(...classes: any[]) {
+  return classes.filter(Boolean).join(' ');
 }

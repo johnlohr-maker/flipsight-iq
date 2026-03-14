@@ -1,5 +1,5 @@
 import React from "react";
-import { LayoutDashboard, Bookmark, Calculator, Settings, HelpCircle, TrendingUp } from "lucide-react";
+import { LayoutDashboard, Bookmark, Settings, HelpCircle, TrendingUp } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import {
   Sidebar,
@@ -61,28 +61,17 @@ export function AppSidebar(): JSX.Element {
             ))}
           </SidebarMenu>
         </SidebarGroup>
-        <SidebarGroup>
-          <SidebarGroupLabel>Tools</SidebarGroupLabel>
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarMenuButton tooltip="Calculator">
-                <Calculator className="h-4 w-4" />
-                <span>Profit Calc</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          </SidebarMenu>
-        </SidebarGroup>
       </SidebarContent>
       <SidebarFooter className="border-t border-border/50 p-4">
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton>
+            <SidebarMenuButton tooltip="Settings">
               <Settings className="h-4 w-4" />
               <span>Settings</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton>
+            <SidebarMenuButton tooltip="Support">
               <HelpCircle className="h-4 w-4" />
               <span>Support</span>
             </SidebarMenuButton>

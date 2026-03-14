@@ -1,26 +1,37 @@
-import React, { useEffect } from 'react';
-import { Bookmark, TrendingUp, ArrowLeft, BarChart3, DollarSign, Loader2 } from 'lucide-react';
+import React, { useEffect, useState, useMemo } from 'react';
+import { Bookmark, ArrowLeft, BarChart3, DollarSign } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { Button } from '@/components/ui/button';
 import { FlipCard } from '@/components/FlipCard';
+import { ProfitCalculatorSheet } from '@/components/ProfitCalculatorSheet';
 import { useWatchlistStore } from '@/store/use-watchlist-store';
 import { motion } from 'framer-motion';
 import { Skeleton } from '@/components/ui/skeleton';
+import { FlipItem } from '@shared/types';
 export function WatchlistPage() {
   const items = useWatchlistStore((s) => s.items);
   const isLoading = useWatchlistStore((s) => s.isLoading);
   const initialize = useWatchlistStore((s) => s.initialize);
+  const [selectedItem, setSelectedItem] = useState<FlipItem | null>(null);
+  const [isCalcOpen, setIsCalcOpen] = useState(false);
   useEffect(() => {
     initialize();
   }, [initialize]);
-  const totalPotentialProfit = items.reduce(
-    (acc, item) => acc + (item.sellPrice - item.buyPrice - item.estimatedFees),
-    0
-  );
-  const avgRoi = items.length > 0
-    ? items.reduce((acc, item) => acc + item.roi, 0) / items.length
-    : 0;
+  // Sort by ROI Descending - satisfying the "organized by potential ROI" requirement
+  const sortedItems = useMemo(() => {
+    return [...items].sort((a, b) => b.roi - a.roi);
+  }, [items]);
+  const totalPotentialProfit = useMemo(() => 
+    items.reduce((acc, item) => acc + (item.sellPrice - item.buyPrice - item.estimatedFees), 0),
+  [items]);
+  const avgRoi = useMemo(() => 
+    items.length > 0 ? items.reduce((acc, item) => acc + item.roi, 0) / items.length : 0,
+  [items]);
+  const handleOpenCalc = (item: FlipItem) => {
+    setSelectedItem(item);
+    setIsCalcOpen(true);
+  };
   return (
     <AppLayout container>
       <div className="space-y-10">
@@ -33,7 +44,7 @@ export function WatchlistPage() {
             <h1 className="text-4xl font-black tracking-tight">
               Your <span className="text-emerald-500">FlipSight IQ</span> Watchlist
             </h1>
-            <p className="text-muted-foreground">Track potential winners and monitor market shifts.</p>
+            <p className="text-muted-foreground">Highest potential ROI items appear at the top.</p>
           </div>
           {!isLoading && items.length > 0 && (
             <div className="flex gap-4">
@@ -68,16 +79,19 @@ export function WatchlistPage() {
               </div>
             ))}
           </div>
-        ) : items.length > 0 ? (
+        ) : sortedItems.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {items.map((item, idx) => (
+            {sortedItems.map((item, idx) => (
               <motion.div
                 key={item.id}
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.3, delay: idx * 0.05 }}
               >
-                <FlipCard item={item} />
+                <FlipCard 
+                  item={item} 
+                  onCalculate={handleOpenCalc}
+                />
               </motion.div>
             ))}
           </div>
@@ -98,6 +112,11 @@ export function WatchlistPage() {
           </div>
         )}
       </div>
+      <ProfitCalculatorSheet
+        item={selectedItem}
+        open={isCalcOpen}
+        onOpenChange={setIsCalcOpen}
+      />
     </AppLayout>
   );
 }

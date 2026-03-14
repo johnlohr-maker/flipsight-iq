@@ -1,22 +1,38 @@
 import React from 'react';
-import { TrendingUp, MoreVertical, BookmarkPlus, Calculator } from 'lucide-react';
+import { TrendingUp, MoreVertical, BookmarkPlus, BookmarkCheck, Calculator } from 'lucide-react';
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { FlipItem } from '@/lib/mock-flips';
 import { cn } from '@/lib/utils';
+import { useWatchlistStore } from '@/store/use-watchlist-store';
+import { toast } from 'sonner';
 interface FlipCardProps {
   item: FlipItem;
   onCalculate?: (item: FlipItem) => void;
 }
 export function FlipCard({ item, onCalculate }: FlipCardProps) {
+  const toggleItem = useWatchlistStore((s) => s.toggleItem);
+  const items = useWatchlistStore((s) => s.items);
+  const isWatched = !!items.find((i) => i.id === item.id);
+  const handleToggleWatch = (e: React.MouseEvent) => {
+    e.preventDefault();
+    toggleItem(item);
+    if (!isWatched) {
+      toast.success('Added to watchlist', {
+        description: item.title,
+      });
+    } else {
+      toast.info('Removed from watchlist');
+    }
+  };
   const netProfit = item.sellPrice - item.buyPrice - item.estimatedFees;
   return (
     <Card className="group relative overflow-hidden bg-card border-border/50 hover:border-emerald-500/50 hover:shadow-2xl hover:shadow-emerald-500/10 transition-all duration-300">
       <div className="relative aspect-video overflow-hidden">
-        <img 
-          src={item.imageUrl} 
-          alt={item.title} 
+        <img
+          src={item.imageUrl}
+          alt={item.title}
           className="object-cover w-full h-full group-hover:scale-110 transition-transform duration-500"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
@@ -65,18 +81,35 @@ export function FlipCard({ item, onCalculate }: FlipCardProps) {
         </div>
       </CardContent>
       <CardFooter className="p-2 grid grid-cols-2 gap-2">
-        <Button 
-          variant="ghost" 
-          size="sm" 
-          className="w-full text-xs gap-1.5 h-9"
+        <Button
+          variant="ghost"
+          size="sm"
+          className="w-full text-xs gap-1.5 h-9 hover:bg-emerald-500/10"
           onClick={() => onCalculate?.(item)}
         >
           <Calculator className="h-3.5 w-3.5" />
           Calculate
         </Button>
-        <Button variant="ghost" size="sm" className="w-full text-xs gap-1.5 h-9">
-          <BookmarkPlus className="h-3.5 w-3.5" />
-          Watch
+        <Button 
+          variant={isWatched ? "secondary" : "ghost"}
+          size="sm" 
+          className={cn(
+            "w-full text-xs gap-1.5 h-9 transition-colors",
+            isWatched && "text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20"
+          )}
+          onClick={handleToggleWatch}
+        >
+          {isWatched ? (
+            <>
+              <BookmarkCheck className="h-3.5 w-3.5" />
+              Watched
+            </>
+          ) : (
+            <>
+              <BookmarkPlus className="h-3.5 w-3.5" />
+              Watch
+            </>
+          )}
         </Button>
       </CardFooter>
     </Card>

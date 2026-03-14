@@ -12,22 +12,25 @@ import {
   SidebarMenuButton,
   SidebarGroupLabel,
 } from "@/components/ui/sidebar";
+import { useWatchlistStore } from "@/store/use-watchlist-store";
+import { Badge } from "@/components/ui/badge";
 export function AppSidebar(): JSX.Element {
   const location = useLocation();
+  const watchlistCount = useWatchlistStore((s) => s.items.length);
   const navigation = [
     { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-    { name: "Watchlist", href: "#", icon: Bookmark },
+    { name: "Watchlist", href: "/watchlist", icon: Bookmark, badge: watchlistCount > 0 ? watchlistCount : undefined },
     { name: "Hot Flips", href: "#", icon: TrendingUp },
   ];
   return (
     <Sidebar className="border-r border-border/50">
       <SidebarHeader className="h-16 flex items-center px-4 border-b border-border/50">
-        <div className="flex items-center gap-3">
+        <Link to="/" className="flex items-center gap-3">
           <div className="h-8 w-8 rounded-lg bg-emerald-500 flex items-center justify-center shadow-lg shadow-emerald-500/20">
             <TrendingUp className="h-5 w-5 text-white" />
           </div>
           <span className="text-lg font-bold tracking-tight text-foreground">FlipFinder <span className="text-emerald-500">Pro</span></span>
-        </div>
+        </Link>
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
@@ -35,15 +38,20 @@ export function AppSidebar(): JSX.Element {
           <SidebarMenu>
             {navigation.map((item) => (
               <SidebarMenuItem key={item.name}>
-                <SidebarMenuButton 
-                  asChild 
+                <SidebarMenuButton
+                  asChild
                   isActive={location.pathname === item.href}
                   tooltip={item.name}
                   className="transition-all duration-200"
                 >
                   <Link to={item.href}>
                     <item.icon className="h-4 w-4" />
-                    <span className="font-medium">{item.name}</span>
+                    <span className="font-medium flex-1">{item.name}</span>
+                    {item.badge !== undefined && (
+                      <Badge variant="secondary" className="ml-auto h-5 px-1.5 text-[10px] font-bold">
+                        {item.badge}
+                      </Badge>
+                    )}
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>

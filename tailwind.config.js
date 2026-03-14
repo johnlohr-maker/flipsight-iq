@@ -187,6 +187,10 @@ export default {
   					transform: 'translateX(100%)'
   				}
   			},
+			marquee: {
+				'0%': { transform: 'translateX(0%)' },
+				'100%': { transform: 'translateX(-50%)' }
+			},
   			glow: {
   				'0%, 100%': {
   					boxShadow: '0 0 20px -5px rgba(99, 102, 241, 0.4)'
@@ -225,6 +229,7 @@ export default {
   			'slide-up': 'slide-up 0.4s ease-out',
   			'scale-in': 'scale-in 0.3s ease-out',
   			shimmer: 'shimmer 2s infinite',
+			marquee: 'marquee 30s linear infinite',
   			glow: 'glow 2s ease-in-out infinite',
   			float: 'float 3s ease-in-out infinite',
   			'accordion-down': 'accordion-down 0.2s ease-out',

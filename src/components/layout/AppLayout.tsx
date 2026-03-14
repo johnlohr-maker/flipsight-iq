@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { useWatchlistStore } from "@/store/use-watchlist-store";
 type AppLayoutProps = {
   children: React.ReactNode;
   container?: boolean;
@@ -13,6 +14,8 @@ type AppLayoutProps = {
   contentClassName?: string;
 };
 export function AppLayout({ children, container = false, className, contentClassName }: AppLayoutProps): JSX.Element {
+  const searchQuery = useWatchlistStore(s => s.searchQuery);
+  const setSearchQuery = useWatchlistStore(s => s.setSearchQuery);
   return (
     <SidebarProvider defaultOpen={false}>
       <AppSidebar />
@@ -27,13 +30,17 @@ export function AppLayout({ children, container = false, className, contentClass
                 type="search"
                 placeholder="Search metrics, items, markets..."
                 className="h-9 w-full rounded-lg bg-secondary pl-9 text-sm border-input"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
               />
             </div>
           </div>
           <div className="flex items-center gap-3">
             <ThemeToggle className="relative top-0 right-0 h-9 w-9" />
             <Avatar className="h-8 w-8 border border-border cursor-pointer hover:opacity-80 transition-opacity">
-              <AvatarFallback><User className="h-4 w-4" /></AvatarFallback>
+              <AvatarFallback className="bg-emerald-500 text-white">
+                <User className="h-4 w-4" />
+              </AvatarFallback>
             </Avatar>
           </div>
         </header>

@@ -21,7 +21,7 @@ export function AppSidebar(): JSX.Element {
   const navigation = [
     { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
     { name: "Watchlist", href: "/watchlist", icon: Bookmark, badge: watchlistCount > 0 ? watchlistCount : undefined },
-    { name: "Hot Flips", href: "#", icon: TrendingUp },
+    { name: "Hot Flips", href: "/dashboard", icon: TrendingUp },
   ];
   return (
     <Sidebar className="border-r border-border/50">

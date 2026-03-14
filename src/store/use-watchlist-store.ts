@@ -1,20 +1,28 @@
 import { create } from 'zustand';
-import { FlipItem, ApiResponse } from '@shared/types';
+import { FlipItem } from '@shared/types';
 import { api } from '@/lib/api-client';
 interface WatchlistState {
   items: FlipItem[];
   isLoading: boolean;
+  isInitialized: boolean;
+  searchQuery: string;
   initialize: () => Promise<void>;
   toggleItem: (item: FlipItem) => Promise<void>;
+  setSearchQuery: (query: string) => void;
 }
 export const useWatchlistStore = create<WatchlistState>((set, get) => ({
   items: [],
   isLoading: false,
+  isInitialized: false,
+  searchQuery: '',
+  setSearchQuery: (query: string) => set({ searchQuery: query }),
   initialize: async () => {
+    // Prevent redundant initialization if already loading or already fetched
+    if (get().isLoading || get().isInitialized) return;
     set({ isLoading: true });
     try {
       const data = await api<FlipItem[]>('/api/watchlist');
-      set({ items: data, isLoading: false });
+      set({ items: data, isLoading: false, isInitialized: true });
     } catch (error) {
       console.error('Failed to initialize watchlist:', error);
       set({ isLoading: false });

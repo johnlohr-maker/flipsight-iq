@@ -14,13 +14,14 @@ type FilterType = 'all' | 'high-roi' | 'low-comp';
 export function DashboardPage() {
   const [flips, setFlips] = useState<FlipItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [searchQuery, setSearchQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState<FilterType>('all');
   const [selectedItem, setSelectedItem] = useState<FlipItem | null>(null);
   const [isCalcOpen, setIsCalcOpen] = useState(false);
-  const watchlistItems = useWatchlistStore((s) => s.items);
-  const initializeWatchlist = useWatchlistStore((s) => s.initialize);
-  const watchlistCount = watchlistItems.length;
+  const items = useWatchlistStore(s => s.items);
+  const initializeWatchlist = useWatchlistStore(s => s.initialize);
+  const searchQuery = useWatchlistStore(s => s.searchQuery);
+  const setSearchQuery = useWatchlistStore(s => s.setSearchQuery);
+  const watchlistCount = items.length;
   useEffect(() => {
     const loadData = async () => {
       try {
@@ -120,9 +121,12 @@ export function DashboardPage() {
           </div>
         </div>
         {isLoading ? (
-          <div className="flex flex-col items-center justify-center py-32 space-y-4">
-            <Loader2 className="h-10 w-10 text-emerald-500 animate-spin" />
-            <p className="text-muted-foreground font-medium">Scanning marketplaces...</p>
+          <div className="flex flex-col items-center justify-center py-40 space-y-6">
+            <div className="relative">
+              <div className="absolute inset-0 bg-emerald-500/20 blur-xl rounded-full" />
+              <Loader2 className="h-12 w-12 text-emerald-500 animate-spin relative" />
+            </div>
+            <p className="text-muted-foreground font-semibold text-lg tracking-tight">Scanning marketplaces...</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">

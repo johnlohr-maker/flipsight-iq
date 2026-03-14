@@ -1,5 +1,5 @@
 import React from "react";
-import { Trophy, TrendingUp, User, Zap } from "lucide-react";
+import { Trophy, TrendingUp } from "lucide-react";
 import { motion } from "framer-motion";
 export function CommunityLeaderboard() {
   const leaders = [
@@ -7,6 +7,12 @@ export function CommunityLeaderboard() {
     { name: "ResalePro_88", item: "Herman Miller Eames", roi: 860, avatar: "https://i.pravatar.cc/100?u=rp88" },
     { name: "FlipSiren", item: "Rare Pokémon Card", roi: 745, avatar: "https://i.pravatar.cc/100?u=fs" },
     { name: "J-Resale", item: "Industrial Coffee Maker", roi: 610, avatar: "https://i.pravatar.cc/100?u=jr" },
+  ];
+  const tickerItems = [
+    { name: "ThriftQueen92", roi: "420", category: "Electronics" },
+    { name: "FlipSiren", roi: "250", category: "Footwear" },
+    { name: "RetroHunter", roi: "890", category: "Collectibles" },
+    { name: "EstateExpert", roi: "180", category: "Furniture" },
   ];
   return (
     <section className="space-y-12">
@@ -58,16 +64,17 @@ export function CommunityLeaderboard() {
             </tbody>
           </table>
         </div>
-        {/* Live Ticker Footer */}
-        <div className="bg-slate-950 p-4 border-t border-white/5 overflow-hidden">
-          <div className="flex animate-shimmer whitespace-nowrap gap-12">
-            {[1, 2].map((_, i) => (
-              <div key={i} className="flex gap-12 items-center">
-                <LiveTickerItem name="ThriftQueen92" roi="420" category="Electronics" />
-                <LiveTickerItem name="FlipSiren" roi="250" category="Footwear" />
-                <LiveTickerItem name="RetroHunter" roi="890" category="Collectibles" />
-                <LiveTickerItem name="EstateExpert" roi="180" category="Furniture" />
-              </div>
+        {/* Live Ticker Footer using new marquee animation */}
+        <div className="bg-slate-950 p-6 border-t border-white/5 overflow-hidden">
+          <div className="flex animate-marquee whitespace-nowrap gap-12 w-max">
+            {/* Double the items to create a seamless loop */}
+            {[...tickerItems, ...tickerItems].map((item, i) => (
+              <LiveTickerItem 
+                key={i}
+                name={item.name} 
+                roi={item.roi} 
+                category={item.category} 
+              />
             ))}
           </div>
         </div>
@@ -77,7 +84,7 @@ export function CommunityLeaderboard() {
 }
 function LiveTickerItem({ name, roi, category }: { name: string; roi: string; category: string }) {
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex items-center gap-3 flex-shrink-0">
       <div className="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,1)]" />
       <span className="text-xs font-bold text-white/40 uppercase tracking-widest">{category}</span>
       <span className="text-sm text-white font-medium">

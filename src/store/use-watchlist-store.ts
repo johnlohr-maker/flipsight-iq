@@ -5,27 +5,37 @@ interface WatchlistState {
   items: FlipItem[];
   isLoading: boolean;
   isInitialized: boolean;
+  error: string | null;
   searchQuery: string;
   initialize: () => Promise<void>;
   toggleItem: (item: FlipItem) => Promise<void>;
   setSearchQuery: (query: string) => void;
+  resetError: () => void;
 }
 export const useWatchlistStore = create<WatchlistState>((set, get) => ({
   items: [],
   isLoading: false,
   isInitialized: false,
+  error: null,
   searchQuery: '',
   setSearchQuery: (query: string) => set({ searchQuery: query }),
+  resetError: () => set({ error: null }),
   initialize: async () => {
-    // Prevent redundant initialization if already loading or already fetched
-    if (get().isLoading || get().isInitialized) return;
-    set({ isLoading: true });
+    // Only skip if already initialized AND not currently loading
+    if (get().isInitialized && !get().error) return;
+    if (get().isLoading) return;
+    set({ isLoading: true, error: null });
     try {
       const data = await api<FlipItem[]>('/api/watchlist');
-      set({ items: data, isLoading: false, isInitialized: true });
+      set({ items: data, isLoading: false, isInitialized: true, error: null });
     } catch (error) {
-      console.error('Failed to initialize watchlist:', error);
-      set({ isLoading: false });
+      const message = error instanceof Error ? error.message : 'Failed to sync watchlist';
+      console.error('Watchlist Sync Error:', message);
+      set({ 
+        isLoading: false, 
+        isInitialized: false, // Allow retry since it failed
+        error: message 
+      });
     }
   },
   toggleItem: async (item: FlipItem) => {
@@ -43,8 +53,8 @@ export const useWatchlistStore = create<WatchlistState>((set, get) => ({
         body: JSON.stringify({ itemId: item.id })
       });
     } catch (error) {
-      console.error('Failed to toggle watchlist item:', error);
-      // Rollback on failure
+      console.error('Watchlist Toggle Network Failure:', error);
+      // Rollback on failure to maintain consistency with backend
       set({ items: currentItems });
     }
   },

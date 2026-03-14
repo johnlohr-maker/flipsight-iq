@@ -14,16 +14,24 @@ import {
 } from "@/components/ui/sidebar";
 import { useWatchlistStore } from "@/store/use-watchlist-store";
 import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
+import { toast } from "sonner";
 export function AppSidebar(): JSX.Element {
   const location = useLocation();
   const items = useWatchlistStore((s) => s.items);
-  const watchlistCount = items.length;
+  const watchlistCount = items?.length || 0;
   const navigation = [
     { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
     { name: "Hot Flips", href: "/hot-flips", icon: Zap, badge: "NEW" },
     { name: "Watchlist", href: "/watchlist", icon: Bookmark, badge: watchlistCount > 0 ? watchlistCount : undefined },
     { name: "Trends", href: "/dashboard", icon: TrendingUp },
   ];
+  const handleSupportClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    toast.info("Priority Support", {
+      description: "Support portal is currently being upgraded for Pro users. Expected online: Q3 2026.",
+    });
+  };
   return (
     <Sidebar className="border-r border-border/50">
       <SidebarHeader className="h-16 flex items-center px-4 border-b border-border/50">
@@ -52,12 +60,12 @@ export function AppSidebar(): JSX.Element {
                     <item.icon className="h-4 w-4" />
                     <span className="font-medium flex-1">{item.name}</span>
                     {item.badge !== undefined && (
-                      <Badge 
-                        variant="secondary" 
+                      <Badge
+                        variant="secondary"
                         className={cn(
                           "ml-auto h-5 px-1.5 text-[10px] font-bold",
-                          item.badge === "NEW" 
-                            ? "bg-indigo-500 text-white border-none" 
+                          item.badge === "NEW"
+                            ? "bg-indigo-500 text-white border-none"
                             : "bg-emerald-500/10 text-emerald-600 border-emerald-500/20"
                         )}
                       >
@@ -82,7 +90,7 @@ export function AppSidebar(): JSX.Element {
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton tooltip="Support">
+            <SidebarMenuButton tooltip="Support" onClick={handleSupportClick}>
               <HelpCircle className="h-4 w-4" />
               <span>Support</span>
             </SidebarMenuButton>
@@ -91,7 +99,4 @@ export function AppSidebar(): JSX.Element {
       </SidebarFooter>
     </Sidebar>
   );
-}
-function cn(...classes: any[]) {
-  return classes.filter(Boolean).join(' ');
 }

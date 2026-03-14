@@ -5,7 +5,7 @@ import { AppSidebar } from "@/components/app-sidebar";
 import { Footer } from "@/components/layout/Footer";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Input } from "@/components/ui/input";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 type AppLayoutProps = {
   children: React.ReactNode;
   container?: boolean;
@@ -33,7 +33,6 @@ export function AppLayout({ children, container = false, className, contentClass
           <div className="flex items-center gap-3">
             <ThemeToggle className="relative top-0 right-0 h-9 w-9" />
             <Avatar className="h-8 w-8 border border-border cursor-pointer hover:opacity-80 transition-opacity">
-              <AvatarImage src="https://i.pravatar.cc/150?u=flipsight" />
               <AvatarFallback><User className="h-4 w-4" /></AvatarFallback>
             </Avatar>
           </div>
